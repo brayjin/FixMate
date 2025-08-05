@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:myapp/models/user.dart' as AppUser;
-import 'package:myapp/models/booking.dart';
+import 'package:fixmate/models/user.dart' as AppUser;
+import 'package:fixmate/models/booking.dart';
 
 final SupabaseClient supabase = Supabase.instance.client; // Make final
 
@@ -31,9 +31,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
           .select('*')
           .eq('id', user.id)
           .single();
-      if (mounted && userData != null) { // Check if the widget is still mounted and data is not null
+      if (mounted) { // Check if the widget is still mounted and data is not null
         _user = User.fromJson(userData);
-      });
+      })
     }
   }
 

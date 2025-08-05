@@ -3,14 +3,13 @@ import 'package:table_calendar/table_calendar.dart';
 import 'package:go_router/go_router.dart';
 import 'package:uuid/uuid.dart'; // Corrected import for uuid
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:myapp/models/service.dart';
-import 'package:myapp/models/user.dart';
+import 'package:fixmate/models/service.dart';
+import 'package:fixmate/models/user.dart';
 
 class CalendarScreen extends StatefulWidget {
-  final Service service;
-  final String providerId;
+  final String serviceId;
 
-  const CalendarScreen({Key? key, required this.service, required this.providerId}) : super(key: key);
+  const CalendarScreen({super.key, required this.serviceId});
 
   @override
   _CalendarScreenState createState() => _CalendarScreenState();
@@ -21,15 +20,61 @@ class _CalendarScreenState extends State<CalendarScreen> {
   late DateTime _focusedDay;
   DateTime? _selectedDay;
   String? _selectedTime;
+  Service? _service;
+  bool _isLoading = true;
 
   @override
   void initState() {
     super.initState();
     _focusedDay = DateTime.now();
+    _loadService();
+  }
+
+  Future<void> _loadService() async {
+    try {
+      final supabase = Supabase.instance.client;
+      final response = await supabase
+          .from('services')
+          .select()
+          .eq('id', widget.serviceId)
+          .single();
+      
+      setState(() {
+        _service = Service.fromJson(response);
+        _isLoading = false;
+      });
+    } catch (e) {
+      print('Error loading service: $e');
+      setState(() {
+        _isLoading = false;
+      });
+    }
   }
 
   @override // Added @override annotation
   Widget build(BuildContext context) {
+    if (_isLoading) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('Schedule Service'),
+        ),
+        body: const Center(
+          child: CircularProgressIndicator(),
+        ),
+      );
+    }
+
+    if (_service == null) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('Schedule Service'),
+        ),
+        body: const Center(
+          child: Text('Service not found'),
+        ),
+      );
+    }
+
     final List<String> timeSlots = [
       '9:00 AM',
       '10:00 AM',
@@ -122,10 +167,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 onPressed: _selectedDay != null && _selectedTime != null
                     ? () => _bookService(context)
                     : null,
-                child: const Text('Book Now'),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
                 ),
+                child: const Text('Book Now'),
               ),
             ),
           ],
@@ -170,8 +215,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
       await supabase.from('bookings').insert({
         'id': bookingId,
         'user_id': user.id,
-        'provider_id': widget.providerId,
-        'service_id': widget.service.id,
+        'provider_id': _service!.providerId, // Use the loaded service's provider ID
+        'service_id': widget.serviceId,
         'date': _selectedDay!.toIso8601String().split('T')[0], // Format date as YYYY-MM-DD
         'time': formattedTime,
         'status': 'Requested',
@@ -183,7 +228,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
       );
 
       // Navigate to booking status screen
-      context.go('/booking-status/$bookingId');
+      context.go('/bookingStatus/$bookingId');
 
     } catch (e) {
       print('Error booking service: $e');

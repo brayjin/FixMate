@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/booking.dart';
-import 'package:myapp/models/service.dart';
-import 'package:myapp/models/user.dart' as AppUser; // Alias for User model
+import 'package:fixmate/models/service.dart';
+import 'package:fixmate/models/user.dart' as AppUser; // Alias for User model
  
 class BookingStatusScreen extends StatefulWidget {
   final String bookingId;
 
-  const BookingStatusScreen({Key? key, required this.bookingId}) : super(key: key);
+  const BookingStatusScreen({super.key, required this.bookingId});
 
   @override
   _BookingStatusScreenState createState() => _BookingStatusScreenState();
@@ -64,16 +64,14 @@ class _BookingStatusScreenState extends State<BookingStatusScreen> {
         .eq('id', widget.bookingId)
         .single();
 
- if (response != null) {
  // Assuming 'response' is a Map<String, dynamic>
  final booking = Booking.fromJson(response);
-        if (mounted) {
-          setState(() {
+      if (mounted) {
+        setState(() {
  _bookingDetails = booking;
-          });
-        }
-    }
- } catch (e) {
+        });
+      }
+   } catch (e) {
       // Handle error, e.g., show a snackbar
  // ignore: avoid_print
       print('Error fetching booking details: $e');
@@ -126,7 +124,7 @@ class _BookingStatusScreenState extends State<BookingStatusScreen> {
             ),
             const SizedBox(height: 10),
             Text(
-              'Date: ${_bookingDetails!.date?.toLocal().toString().split(' ')[0] ?? 'N/A'}',
+              'Date: ${_bookingDetails!.date.toLocal().toString().split(' ')[0] ?? 'N/A'}',
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 10),

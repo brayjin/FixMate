@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart'; // This import seems correct.
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'package:myapp/models/message.dart'; // Corrected import path.
-import 'package:myapp/models/user.dart' as AppUser; // Added import for User model with alias to avoid ambiguity
+import 'package:fixmate/models/message.dart'; // Corrected import path.
+import 'package:fixmate/models/user.dart' as AppUser; // Added import for User model with alias to avoid ambiguity
 class ChatScreen extends StatefulWidget {
   final String bookingId;
 
-  const ChatScreen({Key? key, required this.bookingId}) : super(key: key);
+  const ChatScreen({super.key, required this.bookingId});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();

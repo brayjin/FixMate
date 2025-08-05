@@ -2,25 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import 'package:fixmate/screens/login_screen.dart';
-import 'package:myapp/screens/home_screen.dart';
-import 'package:myapp/screens/service_detail_screen.dart';
-import 'package:myapp/screens/calendar_screen.dart';
-import 'package:myapp/screens/chat_screen.dart';
-import 'package:myapp/screens/booking_status_screen.dart';
-import 'package:myapp/screens/profile_screen.dart';
+import 'package:fixmate/screens/home_screen.dart';
+import 'package:fixmate/screens/service_detail_screen.dart';
+import 'package:fixmate/screens/calendar_screen.dart';
+import 'package:fixmate/screens/chat_screen.dart';
+import 'package:fixmate/screens/booking_status_screen.dart';
+import 'package:fixmate/screens/profile_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:myapp/theme/theme_provider.dart';
+import 'package:fixmate/theme/theme_provider.dart';
 
 void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  
+  await SupabaseFlutter.init(
+    url: 'YOUR_SUPABASE_URL', // Replace with your Supabase project URL
+    anonKey: 'YOUR_SUPABASE_ANON_KEY', // Replace with your Supabase project anon key
+  );
+  
   runApp(
     ChangeNotifierProvider(
       create: (context) => ThemeProvider(),
       child: const MainApp(),
     ),
-  );
-  await SupabaseFlutter.init(
-    url: 'YOUR_SUPABASE_URL', // Replace with your Supabase project URL
-    anonKey: 'YOUR_SUPABASE_ANON_KEY', // Replace with your Supabase project anon key
   );
 }
 
@@ -29,7 +32,7 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _router = GoRouter(
+    final router = GoRouter(
       routes: [
         GoRoute(
  path: '/',
@@ -63,7 +66,7 @@ class MainApp extends StatelessWidget {
     );
     final themeProvider = Provider.of<ThemeProvider>(context);
     return MaterialApp.router(
-      routerConfig: _router,
+      routerConfig: router,
       title: 'FixMate',
       themeMode: themeProvider.themeMode,
       theme: themeProvider.lightTheme,

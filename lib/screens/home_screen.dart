@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/service.dart';
-import 'package:myapp/widgets/service_grid_item.dart';
+import 'package:fixmate/widgets/service_grid_item.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({Key? key}) : super(key: key);
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {    // Placeholder data - this will be replaced by fetching from Supabase
@@ -25,13 +25,13 @@ class HomeScreen extends StatelessWidget {
     ];
 */    // Function to fetch services from Supabase
 
- Future<List<Service>> _fetchServices() async {
+ Future<List<Service>> fetchServices() async {
       try {
         final response = await Supabase.instance.client
             .from('services') // Assuming 'services' is your table name
             .select('*');
 
-        if (response != null && response.isNotEmpty) {
+        if (response.isNotEmpty) {
           return response.map((item) => Service.fromJson(item)).toList();
         } else {
           return []; // Return an empty list if no services found
@@ -44,7 +44,7 @@ class HomeScreen extends StatelessWidget {
 
  // Function to get the correct icon based on service category
     // Function to get the correct icon based on service category
-    IconData _getServiceIcon(String category) {
+    IconData getServiceIcon(String category) {
       switch (category.toLowerCase()) {
         case 'electrician': return Icons.electrical_services;
         case 'plumber': return Icons.plumbing;
@@ -62,7 +62,7 @@ class HomeScreen extends StatelessWidget {
           FutureBuilder<List<Service>>(
 
 
-            future: _fetchServices(),
+            future: fetchServices(),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return Center(child: CircularProgressIndicator());
@@ -88,6 +88,6 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
-    );
+    )
   }
 }

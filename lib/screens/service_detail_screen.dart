@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:fixmate/models/service.dart'; // Assuming you have a Service model
-import 'package:myapp/models/rating.dart';
-import 'package:myapp/models/service.dart' as AppService; // Alias for your Service model
+import 'package:fixmate/models/service.dart' as AppService; // Alias for your Service model
+import 'package:fixmate/models/rating.dart';
 class ServiceDetailScreen extends StatelessWidget {
   final String serviceId;
-  const ServiceDetailScreen({Key? key, required this.serviceId}) : super(key: key);
+  const ServiceDetailScreen({super.key, required this.serviceId});
 
   @override
   Widget build(BuildContext context) {
